@@ -1,6 +1,6 @@
 import java.util.*;
 
-class VirtualPet {
+class Main {
     public static void main(String[] args) {
         VirtualPet mochi = new VirtualPet("Ethanol");
         VirtualPet rex = new VirtualPet("Mr Chungus", 9, 9);
@@ -32,4 +32,34 @@ class VirtualPet {
 		this.hunger = hunger;
 		this.happiness = happiness;
 	}
+
+    public void feed() {
+        hunger = Math.max(0, hunger-3);
+    }
+
+    public void play() {
+        hunger = Math.min(10, hunger+1);
+        happiness = Math.min(10, happiness+1);
+    }
+
+    public boolean isHappy() {
+        return (happiness >= 7 && hunger <= 4);
+    }
+
+    public String toString() {
+        return (name + " (hunger " + hunger + ", happiness " + happiness + ")");
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHunger() {
+        return hunger;
+    }
+
+    public int getHappiness() {
+        return happiness;
+    }
+    
 }

@@ -33,6 +33,7 @@ class Hero {
 		this.name = name;
 		this.maxHp = maxHp;
 		this.power = power;
+		this.health = maxHp;
 		count++;
 	}
 	
@@ -51,6 +52,7 @@ class Hero {
 	}
 	
 	public void heal(int amount) {
+		if (isDefeated()) return;
 		health = Math.min(maxHp,health + amount);
 	}
 	
@@ -67,7 +69,7 @@ class Hero {
 	}
 	
 	public int getHp() {
-		return maxHp;
+		return health;
 	}
 	
 	public int getPower() {

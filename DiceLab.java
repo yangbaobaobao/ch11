@@ -9,8 +9,30 @@ class DiceLab {
 			}
 		}
 		System.out.println("Chance:" + j/1000.0);
+		j = 0;
+		die1 = new Die(5);
+		die2 = new Die(5);
+		Die die3 = new Die(5);
+		Die die4 = new Die(5);
+		Die die5 = new Die(5);
+			while(true) {
+				j++;
+				if (die1.roll() == die2.roll() && die2.roll() == die3.roll() && die3.roll() == die4.roll() && die4.roll() == die5.roll()) {
+					break;
+				}
+			}
+			System.out.println("After " + j);
+		Die d20 = new Die(20);
+		Die d6 = new Die(20);
+		int a = 0;
+		int b = 0;
+		for (int i = 0; i < 10000; i++) {
+			if (d20.roll() >= 15) a++;
+			if ((d6.roll() + d6.roll()) >= 9) b++;
+		}
+		System.out.println((a>b) ? "d20" : "2d6");
+		}
     }
-}
 
 class Die {
     private int sides;

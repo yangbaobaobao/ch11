@@ -31,7 +31,22 @@ class WordleGame {
 	
 	public String guess(String word) {
 		if (isOver()) return "GAME OVER";
-		
+        if (word.length() != 5) return "WORD MUST BE 5 CHAR";
+        char[] in = word.toCharArray();
+        char[] ans = this.word.toCharArray();
+        String out = "";
+        for (int i = 0; i < in.length; i++) {
+            if (in[i] == ans[i]) out += "G";
+            else if (this.word.contains(in[i] + "")) out += "Y";
+            else out += "-";
+        }
+        guessesLeft--;
+		for (char c : out.toCharArray()) {
+            if (c != 'G')
+                return out;
+        }
+        isSolved = true;
+        return out;
 	}
 	
 	public int getGuessesLeft() {
